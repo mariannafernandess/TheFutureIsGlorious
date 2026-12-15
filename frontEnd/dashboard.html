@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | The Future Is Glorious</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <aside class="sidebar" aria-label="Menu principal">
+        <a class="brand" href="dashboard.html" aria-label="The Future Is Glorious">
+            <span class="brand-mark" aria-hidden="true">
+                <span class="brand-sun"></span>
+                <span class="brand-horizon"></span>
+            </span>
+            <span class="brand-name">THE FUTURE<br><strong>IS GLORIOUS</strong></span>
+        </a>
+
+        <nav class="main-nav">
+            <a class="nav-link active" href="dashboard.html">
+                <span class="nav-icon nav-icon-dashboard" aria-hidden="true"></span>
+                Dashboard
+            </a>
+            <a class="nav-link" href="#">
+                <span class="nav-icon nav-icon-vision" aria-hidden="true"></span>
+                My Vision
+            </a>
+            <a class="nav-link" href="#">
+                <span class="nav-icon nav-icon-wishlist" aria-hidden="true"></span>
+                My Wishlist
+            </a>
+            <a class="nav-link" href="#">
+                <span class="nav-icon nav-icon-goals" aria-hidden="true"></span>
+                My Goals
+            </a>
+        </nav>
+
+        <a class="profile" href="#">
+            <span class="profile-avatar">M</span>
+            <span>
+                <strong>Maria</strong>
+                <small>Meu perfil</small>
+            </span>
+        </a>
+    </aside>
+
+    <main class="dashboard">
+        <header class="topbar">
+            <button class="menu-button" type="button" aria-label="Abrir menu">
+                <span></span><span></span><span></span>
+            </button>
+            <p>Tuesday, December 15</p>
+            <button class="add-button" type="button" aria-label="Adicionar novo">+</button>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">Bem-vinda de volta</p>
+                <h1>A vida que voce imagina<br><em>comeca aqui.</em></h1>
+            </div>
+            <blockquote>
+                “A place to dream.<br>A space to become.”
+            </blockquote>
+        </section>
+
+        <section class="dashboard-grid">
+            <article class="featured-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">My Vision</p>
+                        <h2>Painel em destaque</h2>
+                    </div>
+                    <a href="#">Ver todos</a>
+                </div>
+
+                <a class="vision-preview" href="#" aria-label="Abrir painel New Beginnings">
+                    <div class="vision-visual">
+                        <span class="vision-circle"></span>
+                        <span class="vision-window"></span>
+                        <span class="vision-sun"></span>
+                        <span class="vision-arch"></span>
+                        <span class="vision-paper"></span>
+                        <span class="vision-copy">new<br>beginnings</span>
+                    </div>
+                </a>
+            </article>
+
+            <aside class="side-content">
+                <article class="summary-card wishlist-summary">
+                    <div class="summary-heading">
+                        <div>
+                            <p class="eyebrow">My Wishlist</p>
+                            <h2>Desejos recentes</h2>
+                        </div>
+                        <a href="#">Ver tudo</a>
+                    </div>
+
+                    <div class="wishlist-preview">
+                        <a class="product-card" href="#">
+                            <span class="product-image product-image-1" aria-hidden="true"></span>
+                            <span class="product-info">
+                                <strong>Summer dress</strong>
+                                <small>Fashion</small>
+                            </span>
+                        </a>
+                        <a class="product-card" href="#">
+                            <span class="product-image product-image-2" aria-hidden="true"></span>
+                            <span class="product-info">
+                                <strong>Dream chair</strong>
+                                <small>Dream Home</small>
+                            </span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="summary-card goals-summary">
+                    <div class="summary-heading">
+                        <div>
+                            <p class="eyebrow">My Goals</p>
+                            <h2>Suas metas</h2>
+                        </div>
+                        <a href="#">Ver todas</a>
+                    </div>
+
+                    <div class="goal-progress">
+                        <div class="progress-ring" aria-label="3 metas concluídas">
+                            <span>3</span>
+                            <small>concluidas</small>
+                        </div>
+                        <div class="goal-list">
+                            <p><span class="goal-check checked"></span> Build my portfolio</p>
+                            <p><span class="goal-check"></span> Learn Italian</p>
+                            <p><span class="goal-check checked"></span> Read 12 books</p>
+                        </div>
+                    </div>
+                </article>
+            </aside>
+        </section>
+
+        <nav class="mobile-nav" aria-label="Navegacao mobile">
+            <a class="active" href="dashboard.html">Dashboard</a>
+            <a href="#">Vision</a>
+            <a href="#">Wishlist</a>
+            <a href="#">Goals</a>
+        </nav>
+    </main>
+</body>
+</html>

@@ -1,0 +1,766 @@
+.app-main {
+    min-width: 0;
+    min-height: 100vh;
+    padding: 0 42px 48px;
+}
+
+.module-header {
+    display: flex;
+    align-items: flex-end;
+    min-height: 160px;
+    border-bottom: 1px solid var(--line);
+}
+
+.module-header h1 {
+    margin: 0 0 24px;
+    color: var(--brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 400;
+}
+
+.create-panel,
+.library-add {
+    margin: 24px 0 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.create-panel summary,
+.library-add summary {
+    padding: 16px 18px;
+    color: var(--vermelho);
+    cursor: pointer;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.create-form {
+    display: grid;
+    grid-template-columns: 1.4fr 0.7fr auto;
+    gap: 10px;
+    padding: 0 18px 18px;
+}
+
+.create-form input,
+.create-form select,
+.goal-form input {
+    min-width: 0;
+    height: 46px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    outline: none;
+    padding: 0 13px;
+    color: var(--brown);
+    background: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.create-form input:focus,
+.create-form select:focus,
+.goal-form input:focus {
+    border-color: var(--azulclaro);
+}
+
+.create-form button,
+.goal-form button {
+    height: 46px;
+    border: 0;
+    border-radius: 9px;
+    padding: 0 18px;
+    color: #fff;
+    background: var(--vermelho);
+    font-family: Georgia, "Times New Roman", serif;
+    cursor: pointer;
+}
+
+.module-section {
+    margin-top: 34px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: var(--brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.section-heading span {
+    color: #9a8778;
+    font-size: 12px;
+}
+
+.board-grid,
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.board-card,
+.wishlist-card,
+.empty-state {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.board-cover {
+    position: relative;
+    height: 230px;
+    overflow: hidden;
+    background:
+        linear-gradient(145deg, var(--laranja) 0 34%, transparent 34%),
+        linear-gradient(315deg, var(--vermelho) 0 32%, transparent 32%),
+        var(--bege);
+}
+
+.board-cover::before {
+    content: "";
+    position: absolute;
+    right: 10%;
+    top: 12%;
+    width: 44%;
+    height: 58%;
+    border: 9px solid #fff;
+    background: var(--azulclaro);
+}
+
+.structured-cover {
+    display: grid;
+    place-items: center;
+    background:
+        linear-gradient(90deg, transparent 49.5%, #fff 49.5% 50.5%, transparent 50.5%),
+        linear-gradient(transparent 49.5%, #fff 49.5% 50.5%, transparent 50.5%),
+        var(--bege);
+}
+
+.structured-cover::before {
+    right: 18%;
+    top: 18%;
+    width: 25%;
+    height: 35%;
+    border-width: 7px;
+    background: var(--azulesverdeado);
+}
+
+.board-word {
+    position: absolute;
+    z-index: 2;
+    left: 12%;
+    bottom: 10%;
+    max-width: 75%;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    line-height: 0.95;
+}
+
+.board-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px;
+}
+
+.board-meta strong,
+.board-meta small {
+    display: block;
+}
+
+.board-meta strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+}
+
+.board-meta small {
+    margin-top: 3px;
+    color: #9a8778;
+    font-size: 10px;
+}
+
+.icon-button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: #9a8778;
+    background: #fff;
+    cursor: pointer;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    min-height: 180px;
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.empty-state h3 {
+    margin: 0 0 8px;
+    color: var(--brown);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.empty-state p {
+    margin: 0;
+    color: #9a8778;
+}
+
+.library-add {
+    margin: 0 0 16px;
+}
+
+.library-grid {
+    columns: 4 220px;
+    column-gap: 14px;
+}
+
+.library-card {
+    position: relative;
+    break-inside: avoid;
+    margin-bottom: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.library-card img {
+    display: block;
+    width: 100%;
+}
+
+.library-card form {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+}
+
+.action-row {
+    display: grid;
+    grid-template-columns: 1fr 0.55fr;
+    gap: 16px;
+}
+
+.wide-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.product-link-status {
+    grid-column: 1 / -1;
+    min-height: 18px;
+    margin: -2px 0 0;
+    color: #9a8778;
+    font-size: 11px;
+}
+
+.product-link-status.loading {
+    color: var(--azulesverdeado);
+}
+
+.product-link-status.success {
+    color: var(--azulesverdeado);
+}
+
+.product-link-status.error {
+    color: var(--vermelho);
+}
+
+.collection-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.collection-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0 8px 0 13px;
+    background: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12px;
+}
+
+.collection-chip button {
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 50%;
+    color: #9a8778;
+    background: var(--bege);
+    cursor: pointer;
+}
+
+.wishlist-card.acquired {
+    opacity: 0.72;
+}
+
+.wishlist-image {
+    position: relative;
+    height: 210px;
+    background:
+        linear-gradient(145deg, var(--azulclaro), var(--bege));
+}
+
+.acquired-badge {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    border-radius: 999px;
+    padding: 7px 10px;
+    color: #fff;
+    background: var(--azulesverdeado);
+    font-size: 10px;
+}
+
+.wishlist-card-content {
+    padding: 14px;
+}
+
+.wishlist-card-content > small {
+    color: var(--azulesverdeado);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.wishlist-card-content h3 {
+    margin: 7px 0 4px;
+    color: var(--brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.wishlist-card-content p {
+    min-height: 18px;
+    margin: 0;
+    color: #9a8778;
+    font-size: 11px;
+}
+
+.wishlist-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.wishlist-actions button,
+.wishlist-actions a {
+    border: 0;
+    padding: 0;
+    color: var(--vermelho);
+    background: transparent;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.delete-link {
+    color: #9a8778 !important;
+}
+
+.goal-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 160px);
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.goal-overview article {
+    display: flex;
+    height: 92px;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    background: #fff;
+}
+
+.goal-overview span {
+    color: var(--vermelho);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+}
+
+.goal-overview small {
+    color: #9a8778;
+}
+
+.goals-layout {
+    display: grid;
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.goal-compose {
+    align-self: start;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    background: var(--beige);
+}
+
+.goal-form label {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--brown);
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.goal-form div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+}
+
+.goal-list-full {
+    display: grid;
+    gap: 8px;
+}
+
+.goal-row {
+    display: grid;
+    grid-template-columns: 34px 1fr 34px;
+    align-items: center;
+    min-height: 82px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #fff;
+}
+
+.goal-row.completed {
+    background: #faf7f2;
+}
+
+.goal-row.completed h3 {
+    color: #9a8778;
+    text-decoration: line-through;
+}
+
+.goal-row h3 {
+    margin: 0;
+    color: var(--brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.goal-row small {
+    color: #9a8778;
+    font-size: 9px;
+}
+
+.goal-toggle {
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--azulclaro);
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+}
+
+.goal-row.completed .goal-toggle {
+    border: 5px solid var(--azulesverdeado);
+}
+
+.form-error,
+.form-success {
+    margin: 0 0 12px;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+}
+
+.form-error {
+    color: #7a130d;
+    background: #f8e8e3;
+}
+
+.form-success {
+    color: var(--azulesverdeado);
+    background: #edf4f1;
+}
+
+.register-form {
+    gap: 10px;
+}
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 680px);
+    gap: 24px;
+    margin-top: 32px;
+}
+
+.profile-card,
+.profile-form-card {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+}
+
+.profile-card {
+    align-self: start;
+    min-height: 280px;
+    padding: 32px 20px;
+    text-align: center;
+}
+
+.profile-avatar-large {
+    display: grid;
+    width: 92px;
+    height: 92px;
+    margin: 0 auto 16px;
+    place-items: center;
+    border: 7px solid var(--bege);
+    border-radius: 50%;
+    color: #fff;
+    background: var(--azulesverdeado);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 34px;
+}
+
+.profile-avatar-image,
+.profile-avatar.profile-avatar-image {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.profile-avatar.profile-avatar-image {
+    color: transparent;
+}
+
+.profile-photo-form {
+    display: grid;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.profile-photo-form label {
+    color: var(--brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12px;
+}
+
+.profile-photo-form input {
+    width: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+}
+
+.profile-photo-form button,
+.remove-photo {
+    height: 36px;
+    border: 0;
+    border-radius: 8px;
+    color: #fff;
+    background: var(--vermelho);
+    font-family: Georgia, "Times New Roman", serif;
+    cursor: pointer;
+}
+
+.remove-photo {
+    width: 100%;
+    margin-top: 8px;
+    color: var(--brown);
+    border: 1px solid var(--line);
+    background: #fff;
+}
+
+.profile-card h2 {
+    margin: 0 0 5px;
+    color: var(--brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    font-weight: 400;
+}
+
+.profile-card p {
+    margin: 5px 0;
+    color: #9a8778;
+    font-size: 12px;
+}
+
+.profile-form-card {
+    padding: 28px;
+}
+
+.profile-form-card > h2 {
+    margin: 0 0 22px;
+    color: var(--brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.profile-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.profile-form label {
+    color: var(--brown);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12px;
+}
+
+.profile-form input {
+    display: block;
+    width: 100%;
+    height: 46px;
+    margin-top: 7px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    outline: none;
+    padding: 0 13px;
+    color: var(--brown);
+    background: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.profile-form input:focus {
+    border-color: var(--azulclaro);
+}
+
+.profile-divider {
+    grid-column: 1 / -1;
+    height: 1px;
+    margin: 8px 0;
+    background: var(--line);
+}
+
+.profile-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 6px;
+}
+
+.save-profile {
+    height: 46px;
+    border: 0;
+    border-radius: 9px;
+    padding: 0 20px;
+    color: #fff;
+    background: var(--vermelho);
+    font-family: Georgia, "Times New Roman", serif;
+    cursor: pointer;
+}
+
+.logout-link {
+    color: var(--azulesverdeado);
+    border-bottom: 1px solid var(--azulclaro);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+    .app-main {
+        padding-inline: 24px;
+    }
+
+    .board-grid,
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 820px) {
+    body {
+        display: block;
+        padding-bottom: 72px;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .app-main {
+        padding: 0 16px 24px;
+    }
+
+    .module-header {
+        min-height: 125px;
+    }
+
+    .module-header h1 {
+        margin-bottom: 18px;
+        font-size: 34px;
+    }
+
+    .create-form,
+    .wide-form,
+    .goals-layout,
+    .action-row {
+        grid-template-columns: 1fr;
+    }
+
+    .board-grid,
+    .product-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .goal-overview {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        min-height: 220px;
+    }
+}
+
+@media (max-width: 520px) {
+    .board-grid,
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .goal-form div {
+        grid-template-columns: 1fr;
+    }
+
+    .goal-overview {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .goal-overview article {
+        height: 76px;
+        padding: 10px;
+    }
+
+    .profile-form {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-divider,
+    .profile-actions {
+        grid-column: 1;
+    }
+}
