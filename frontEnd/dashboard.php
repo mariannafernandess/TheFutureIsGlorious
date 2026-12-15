@@ -31,6 +31,18 @@ $boards = $pdo->prepare(
 $boards->execute([$userId]);
 $featuredBoard = $boards->fetch();
 
+$featuredElements = [];
+if ($featuredBoard) {
+    $featuredElementsStmt = $pdo->prepare(
+        'SELECT element_type, content, pos_x, pos_y, width, height, z_index
+         FROM vision_elements
+         WHERE board_id = ?
+         ORDER BY z_index ASC, id ASC'
+    );
+    $featuredElementsStmt->execute([(int) $featuredBoard['id']]);
+    $featuredElements = $featuredElementsStmt->fetchAll();
+}
+
 $products = $pdo->prepare(
     'SELECT name, store, image_url FROM wishlist_products
      WHERE user_id = ? AND acquired = 0 ORDER BY created_at DESC LIMIT 2'
@@ -94,14 +106,30 @@ $token = csrfToken();
                     <div><p class="eyebrow">My Vision</p><h2>Painel em destaque</h2></div>
                     <a href="vision.php">Ver todos (<?= $visionCount ?>)</a>
                 </div>
-                <a class="vision-preview" href="vision.php">
+                <a class="vision-preview" href="<?= $featuredBoard ? 'board.php?id=' . (int) $featuredBoard['id'] : 'vision.php' ?>">
                     <div class="vision-visual">
-                        <span class="vision-circle"></span>
-                        <span class="vision-window"></span>
-                        <span class="vision-sun"></span>
-                        <span class="vision-arch"></span>
-                        <span class="vision-paper"></span>
-                        <span class="vision-copy"><?= h($featuredBoard['title'] ?? 'new beginnings') ?></span>
+                        <?php foreach ($featuredElements as $element): ?>
+                            <?php
+                                $previewX = round(((int) $element['pos_x'] / 900) * 100, 2);
+                                $previewY = round(((int) $element['pos_y'] / 620) * 100, 2);
+                                $previewWidth = round(((int) $element['width'] / 900) * 100, 2);
+                                $previewHeight = round(((int) $element['height'] / 620) * 100, 2);
+                            ?>
+                            <span class="dashboard-vision-element dashboard-vision-<?= h($element['element_type']) ?>"
+                                  style="left:<?= $previewX ?>%;top:<?= $previewY ?>%;width:<?= $previewWidth ?>%;height:<?= $previewHeight ?>%;z-index:<?= (int) $element['z_index'] ?>">
+                                <?php if ($element['element_type'] === 'image'): ?>
+                                    <img src="<?= h($element['content']) ?>" alt="">
+                                <?php elseif ($element['element_type'] === 'category'): ?>
+                                    <?= h($element['content']) ?>
+                                <?php else: ?>
+                                    <?= h($element['content']) ?>
+                                <?php endif; ?>
+                            </span>
+                        <?php endforeach; ?>
+
+                        <?php if (!$featuredElements): ?>
+                            <span class="dashboard-vision-empty"><?= h($featuredBoard['title'] ?? 'Create your vision') ?></span>
+                        <?php endif; ?>
                     </div>
                 </a>
             </article>
