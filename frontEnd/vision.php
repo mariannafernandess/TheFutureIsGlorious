@@ -111,10 +111,38 @@ $token = csrfToken();
                     <article class="empty-state"><h3>Comece seu primeiro painel</h3><p>Transforme suas referencias em uma visao visual.</p></article>
                 <?php endif; ?>
                 <?php foreach ($boards as $board): ?>
+                    <?php
+                        $coverElementsStmt = $pdo->prepare(
+                            'SELECT element_type, content, pos_x, pos_y, width, height, z_index
+                             FROM vision_elements WHERE board_id = ? ORDER BY z_index ASC, id ASC'
+                        );
+                        $coverElementsStmt->execute([(int) $board['id']]);
+                        $coverElements = $coverElementsStmt->fetchAll();
+                    ?>
                     <article class="board-card">
                         <a href="board.php?id=<?= (int) $board['id'] ?>">
                             <div class="board-cover <?= $board['board_type'] === 'structured' ? 'structured-cover' : '' ?>">
-                                <span class="board-word"><?= h($board['title']) ?></span>
+                                <?php foreach ($coverElements as $coverElement): ?>
+                                    <?php
+                                        $coverX = round(((int) $coverElement['pos_x'] / 900) * 100, 2);
+                                        $coverY = round(((int) $coverElement['pos_y'] / 620) * 100, 2);
+                                        $coverWidth = round(((int) $coverElement['width'] / 900) * 100, 2);
+                                        $coverHeight = round(((int) $coverElement['height'] / 620) * 100, 2);
+                                    ?>
+                                    <span class="board-cover-element board-cover-<?= h($coverElement['element_type']) ?>"
+                                          style="left:<?= $coverX ?>%;top:<?= $coverY ?>%;width:<?= $coverWidth ?>%;height:<?= $coverHeight ?>%;z-index:<?= (int) $coverElement['z_index'] ?>">
+                                        <?php if ($coverElement['element_type'] === 'image'): ?>
+                                            <img src="<?= h($coverElement['content']) ?>" alt="">
+                                        <?php elseif ($coverElement['element_type'] === 'category'): ?>
+                                            <?= h($coverElement['content']) ?>
+                                        <?php else: ?>
+                                            <?= h($coverElement['content']) ?>
+                                        <?php endif; ?>
+                                    </span>
+                                <?php endforeach; ?>
+                                <?php if (!$coverElements): ?>
+                                    <span class="board-word"><?= h($board['title']) ?></span>
+                                <?php endif; ?>
                             </div>
                         </a>
                         <div class="board-meta">

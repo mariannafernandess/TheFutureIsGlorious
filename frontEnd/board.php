@@ -23,20 +23,54 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'add-text') {
         $text = trim($_POST['text'] ?? '');
         if ($text !== '') {
-            $pdo->prepare(
+            $insert = $pdo->prepare(
                 'INSERT INTO vision_elements
                  (board_id, element_type, content, pos_x, pos_y, width, height, z_index)
                  VALUES (?, "text", ?, 100, 100, 280, 90, 10)'
-            )->execute([$boardId, $text]);
+            );
+            $insert->execute([$boardId, $text]);
+            $elementId = (int) $pdo->lastInsertId();
+
+            if (($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'XMLHttpRequest') {
+                header('Content-Type: application/json; charset=utf-8');
+                echo json_encode([
+                    'id' => $elementId,
+                    'type' => 'text',
+                    'content' => $text,
+                    'x' => 100,
+                    'y' => 100,
+                    'width' => 280,
+                    'height' => 90,
+                    'z' => 10,
+                ], JSON_UNESCAPED_UNICODE);
+                exit;
+            }
         }
     } elseif ($action === 'add-image') {
         $imageUrl = trim($_POST['image_url'] ?? '');
         if ($imageUrl !== '') {
-            $pdo->prepare(
+            $insert = $pdo->prepare(
                 'INSERT INTO vision_elements
                  (board_id, element_type, content, pos_x, pos_y, width, height, z_index)
                  VALUES (?, "image", ?, 140, 120, 320, 260, 5)'
-            )->execute([$boardId, $imageUrl]);
+            );
+            $insert->execute([$boardId, $imageUrl]);
+            $elementId = (int) $pdo->lastInsertId();
+
+            if (($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'XMLHttpRequest') {
+                header('Content-Type: application/json; charset=utf-8');
+                echo json_encode([
+                    'id' => $elementId,
+                    'type' => 'image',
+                    'content' => $imageUrl,
+                    'x' => 140,
+                    'y' => 120,
+                    'width' => 320,
+                    'height' => 260,
+                    'z' => 5,
+                ], JSON_UNESCAPED_UNICODE);
+                exit;
+            }
         }
     } elseif ($action === 'save-layout') {
         $layout = json_decode($_POST['layout'] ?? '[]', true);
@@ -57,8 +91,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $boardId,
                 ]);
             }
-            $pdo->prepare('UPDATE vision_boards SET updated_at = CURRENT_TIMESTAMP WHERE id = ?')
-                ->execute([$boardId]);
+
+            $coverStmt = $pdo->prepare(
+                'SELECT content FROM vision_elements
+                 WHERE board_id = ? AND element_type = "image"
+                 ORDER BY z_index DESC, id DESC LIMIT 1'
+            );
+            $coverStmt->execute([$boardId]);
+            $coverImage = $coverStmt->fetchColumn();
+
+            $boardUpdate = $pdo->prepare(
+                'UPDATE vision_boards
+                 SET cover_image = ?, updated_at = CURRENT_TIMESTAMP
+                 WHERE id = ?'
+            );
+            $boardUpdate->execute([$coverImage ?: null, $boardId]);
         }
         redirect('board.php?id=' . $boardId);
     } elseif ($action === 'delete-element') {
@@ -203,7 +250,26 @@ $token = csrfToken();
             let startWidth = 0;
             let startHeight = 0;
 
-            document.querySelectorAll('.canvas-element').forEach(element => {
+            saveForm.addEventListener('submit', () => {
+                const layout = Array.from(document.querySelectorAll('.canvas-element')).map(element => ({
+                    id: Number(element.dataset.elementId),
+                    x: element.offsetLeft,
+                    y: element.offsetTop,
+                    width: element.offsetWidth,
+                    height: element.offsetHeight,
+                    z: Number(element.dataset.z || 1),
+                }));
+                layoutData.value = JSON.stringify(layout);
+            });
+
+            document.querySelectorAll('.canvas-library-image').forEach(button => {
+                button.addEventListener('click', () => {
+                    const form = button.closest('.board-tool-form').querySelector('form');
+                    form.querySelector('[name="image_url"]').value = button.dataset.imageUrl;
+                });
+            });
+
+            function bindCanvasElement(element) {
                 element.addEventListener('pointerdown', event => {
                     if (event.target.closest('.element-delete')) return;
 
@@ -217,7 +283,7 @@ $token = csrfToken();
                     startHeight = element.offsetHeight;
                     element.setPointerCapture(event.pointerId);
 
-                    const z = Math.max(...Array.from(document.querySelectorAll('.canvas-element'), item => Number(item.dataset.z || 1))) + 1;
+                    const z = Math.max(1, ...Array.from(document.querySelectorAll('.canvas-element'), item => Number(item.dataset.z || 1))) + 1;
                     element.dataset.z = z;
                     element.style.zIndex = z;
                 });
@@ -254,27 +320,75 @@ $token = csrfToken();
                         method: 'POST',
                         body: form,
                         credentials: 'same-origin',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' },
                     });
                     element.remove();
                 });
-            });
+            }
 
-            saveForm.addEventListener('submit', () => {
-                const layout = Array.from(document.querySelectorAll('.canvas-element')).map(element => ({
-                    id: Number(element.dataset.elementId),
-                    x: element.offsetLeft,
-                    y: element.offsetTop,
-                    width: element.offsetWidth,
-                    height: element.offsetHeight,
-                    z: Number(element.dataset.z || 1),
-                }));
-                layoutData.value = JSON.stringify(layout);
-            });
+            document.querySelectorAll('.canvas-element').forEach(bindCanvasElement);
 
-            document.querySelectorAll('.canvas-library-image').forEach(button => {
-                button.addEventListener('click', () => {
-                    const form = button.closest('.board-tool-form').querySelector('form');
-                    form.querySelector('[name="image_url"]').value = button.dataset.imageUrl;
+            function createCanvasElement(item) {
+                const empty = canvas.querySelector('.canvas-empty');
+                if (empty) empty.remove();
+
+                const element = document.createElement('div');
+                element.className = 'canvas-element canvas-' + item.type;
+                element.dataset.elementId = item.id;
+                element.dataset.z = item.z;
+                element.style.left = item.x + 'px';
+                element.style.top = item.y + 'px';
+                element.style.width = item.width + 'px';
+                element.style.height = item.height + 'px';
+                element.style.zIndex = item.z;
+
+                if (item.type === 'image') {
+                    const image = document.createElement('img');
+                    image.src = item.content;
+                    image.alt = 'Referencia do painel';
+                    image.draggable = false;
+                    element.appendChild(image);
+                } else {
+                    const paragraph = document.createElement('p');
+                    paragraph.textContent = item.content;
+                    element.appendChild(paragraph);
+                }
+
+                const deleteButton = document.createElement('button');
+                deleteButton.type = 'button';
+                deleteButton.className = 'element-delete';
+                deleteButton.setAttribute('aria-label', 'Excluir elemento');
+                deleteButton.textContent = '×';
+
+                const resizeButton = document.createElement('button');
+                resizeButton.type = 'button';
+                resizeButton.className = 'element-resize';
+                resizeButton.setAttribute('aria-label', 'Redimensionar elemento');
+
+                element.appendChild(deleteButton);
+                element.appendChild(resizeButton);
+                canvas.appendChild(element);
+                bindCanvasElement(element);
+            }
+
+            async function addElementWithFetch(form) {
+                const response = await fetch('board.php?id=<?= $boardId ?>', {
+                    method: 'POST',
+                    body: new FormData(form),
+                    credentials: 'same-origin',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                });
+                if (!response.ok) throw new Error('Nao foi possivel adicionar o elemento.');
+
+                const item = await response.json();
+                createCanvasElement(item);
+                form.closest('details')?.removeAttribute('open');
+            }
+
+            document.querySelectorAll('form.board-tool-form, .board-tool-form form').forEach(form => {
+                form.addEventListener('submit', event => {
+                    event.preventDefault();
+                    addElementWithFetch(form).catch(error => alert(error.message));
                 });
             });
         })();
