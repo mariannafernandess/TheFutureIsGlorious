@@ -15,6 +15,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($title !== '') {
             $pdo->prepare('INSERT INTO vision_boards (user_id, title, board_type) VALUES (?, ?, ?)')
                 ->execute([$userId, $title, $type]);
+            $boardId = (int) $pdo->lastInsertId();
+
+            if ($type === 'structured') {
+                $categories = ['Career', 'Personal Growth', 'Lifestyle', 'Travel', 'Health', 'Dream Home'];
+                $elementStmt = $pdo->prepare(
+                    'INSERT INTO vision_elements
+                     (board_id, element_type, content, pos_x, pos_y, width, height, z_index)
+                     VALUES (?, "category", ?, ?, ?, 260, 150, ?)'
+                );
+                foreach ($categories as $index => $category) {
+                    $elementStmt->execute([
+                        $boardId,
+                        $category,
+                        30 + (($index % 3) * 290),
+                        30 + (intdiv($index, 3) * 180),
+                        $index + 1,
+                    ]);
+                }
+            }
+
+            redirect('board.php?id=' . $boardId);
         }
     } elseif ($action === 'delete-board') {
         $pdo->prepare('DELETE FROM vision_boards WHERE id = ? AND user_id = ?')
@@ -91,9 +112,11 @@ $token = csrfToken();
                 <?php endif; ?>
                 <?php foreach ($boards as $board): ?>
                     <article class="board-card">
-                        <div class="board-cover <?= $board['board_type'] === 'structured' ? 'structured-cover' : '' ?>">
-                            <span class="board-word"><?= h($board['title']) ?></span>
-                        </div>
+                        <a href="board.php?id=<?= (int) $board['id'] ?>">
+                            <div class="board-cover <?= $board['board_type'] === 'structured' ? 'structured-cover' : '' ?>">
+                                <span class="board-word"><?= h($board['title']) ?></span>
+                            </div>
+                        </a>
                         <div class="board-meta">
                             <div><strong><?= h($board['title']) ?></strong><small><?= $board['board_type'] === 'structured' ? 'Structured Board' : 'Free Canvas' ?></small></div>
                             <form method="post" onsubmit="return confirm('Excluir painel?')">

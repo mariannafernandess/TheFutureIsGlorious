@@ -118,7 +118,11 @@ $token = csrfToken();
                         <?php else: ?>
                             <?php foreach ($recentProducts as $index => $product): ?>
                                 <a class="product-card" href="wishlist.php">
-                                    <span class="product-image product-image-<?= $index + 1 ?>" <?= $product['image_url'] ? 'style="background-image:url(' . h($product['image_url']) . ');background-size:cover"' : '' ?>></span>
+                                    <span class="product-image product-image-<?= $index + 1 ?>">
+                                        <?php if ($product['image_url']): ?>
+                                            <img src="<?= h($product['image_url']) ?>" alt="<?= h($product['name']) ?>" loading="lazy">
+                                        <?php endif; ?>
+                                    </span>
                                     <span class="product-info"><strong><?= h($product['name']) ?></strong><small><?= h($product['store'] ?: 'Minha wishlist') ?></small></span>
                                 </a>
                             <?php endforeach; ?>

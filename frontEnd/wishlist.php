@@ -152,7 +152,13 @@ $token = csrfToken();
                 <?php endif; ?>
                 <?php foreach ($products as $product): ?>
                     <article class="wishlist-card <?= $product['acquired'] ? 'acquired' : '' ?>">
-                        <div class="wishlist-image" <?= $product['image_url'] ? 'style="background-image:url(' . h($product['image_url']) . ');background-size:cover;background-position:center"' : '' ?>>
+                        <div class="wishlist-image">
+                            <?php if ($product['image_url']): ?>
+                                <img class="wishlist-product-image" src="<?= h($product['image_url']) ?>" alt="<?= h($product['name']) ?>" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+                                <span class="wishlist-image-fallback" hidden></span>
+                            <?php else: ?>
+                                <span class="wishlist-image-fallback"></span>
+                            <?php endif; ?>
                             <?php if ($product['acquired']): ?><span class="acquired-badge">Adquirido</span><?php endif; ?>
                         </div>
                         <div class="wishlist-card-content">
